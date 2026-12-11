@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #070809;
+    --bg-charcoal-glass: #121417;
+    --text-alabaster: #faf8f5;
+    --text-slate: #9ca3af;
+    --accent-terracotta: #ff5a1f;
+    --accent-glacial: #38bdf8;
+  }
+
+  html {
+    background-color: #070809;
+    color: #faf8f5;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(250, 248, 245, 0.18) #070809;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #070809;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070809;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(250, 248, 245, 0.16);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 90, 31, 0.65);
+  }
+}
+
+/* Tactile 35mm Film Grain Overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'kern' 1, 'dlig' 1;
+}
+
+.glass-charcoal {
+  background: rgba(18, 20, 23, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-stroke-alabaster {
+  -webkit-text-stroke: 1px rgba(250, 248, 245, 0.36);
+  color: transparent;
+}
